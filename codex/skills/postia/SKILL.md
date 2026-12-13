@@ -36,7 +36,8 @@ The Postia MCP server acts on the user's own Postia account.
    new draft from an old post.
 7. Repeating: `repeat: {"times": ["10:00"]}` in create_post sends it every
    day at 10:00 (several times go out soonest first, in the user's time
-   zone); each send becomes a post of its own. `stop_repeat` ends it.
+   zone); add `"every": 3, "unit": "day"` (or "week", "month") for every
+   3 days and so on. Each send becomes a post of its own. `stop_repeat` ends it.
    A scheduled post can be changed with `update_post` without unscheduling;
    `scheduled_at` there moves it.
 8. Places for Facebook and Instagram: `search_places`, then its value in
@@ -47,6 +48,9 @@ Beyond a single post:
   `send_on` sends it to more channels, `create_share_link` gives a preview
   link for someone to approve. Ask before take_down and send_on.
 - Connected drives: `list_cloud_drives`, `browse_cloud`, `add_cloud_file`.
+  Google Drive shows only the files the user chose for Postia in the app
+  (From cloud, Google Drive); if nothing is there, ask them to choose some, or
+  to send a share link for `add_media_from_url`.
 - Channel sets (`list_channel_sets`, `save_channel_set`; `channel_set_id` in
   create_post), folders, hashtag sets, signatures, watermarks and per-network
   defaults (`save_setting_defaults`) can be managed too.

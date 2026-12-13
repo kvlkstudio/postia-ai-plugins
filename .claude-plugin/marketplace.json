@@ -11,7 +11,7 @@
     {
       "name": "postia",
       "source": "./claude-code",
-      "description": "Write, schedule and publish social posts with Postia."
+      "description": "Write, schedule and publish social posts with Postia. Its tools can publish to your connected social accounts, delete posts (also from the networks) and make public preview links; the README lists what each tool can do."
     }
   ]
 }
