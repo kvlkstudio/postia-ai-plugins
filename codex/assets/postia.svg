@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!--
+    The tab icon, in both themes. A favicon only follows the browser's theme if
+    it carries the rule itself: the media attribute on a <link rel="icon"> is
+    ignored by most browsers, an SVG's own media query is not. So the mark is
+    drawn once, through a mask, and only what is behind it changes: the ink tile
+    on a light tab strip, nothing at all on a dark one, where the tile would be
+    a black square on near-black.
+
+    The mask is the master icon at 256px rather than a traced path, so the P
+    here is the same P the app ships everywhere else.
+  -->
+  <style>
+    .tile { fill: #0B0B0C; }
+    .mark { fill: #FFFFFF; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: none; }
+    }
+  </style>
+  <mask id="mark">
+    <image width="256" height="256" href="data:image/png;base64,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"/>
+  </mask>
+  <rect class="tile" width="256" height="256" rx="57"/>
+  <rect class="mark" width="256" height="256" mask="url(#mark)"/>
+</svg>

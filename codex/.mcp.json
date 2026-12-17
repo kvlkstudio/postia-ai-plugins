@@ -1,5 +1,17 @@
 {
   "mcpServers": {
-    "postia": { "url": "https://mcp.postia.app" }
+    "postia": {
+      "url": "https://mcp.postia.app",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://pub.postia.app/oauth/authorize",
+            "tokenUrl": "https://pub.postia.app/oauth/token",
+            "client": { "mode": "cimd" }
+          }
+        }
+      }
+    }
   }
 }

@@ -10,6 +10,76 @@
   "interface": {
     "displayName": "Postia",
     "shortDescription": "Social posts from Codex",
-    "category": "Productivity"
+    "longDescription": "Write, schedule and publish social media posts through Postia. Connect your social channels, prepare platform-specific content, preview it, and publish or schedule it when ready.",
+    "developerName": "KVLK Studio",
+    "category": "Communication",
+    "capabilities": [
+      "Create and edit social posts",
+      "Schedule publications",
+      "Publish to connected channels"
+    ],
+    "websiteURL": "https://postia.app",
+    "supportURL": "https://postia.app/help/",
+    "privacyPolicyURL": "https://postia.app/privacy/",
+    "termsOfServiceURL": "https://postia.app/terms/",
+    "composerIcon": "./assets/postia.svg",
+    "logo": "./assets/postia.svg"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the user's connected publishing channels.",
+              "prompt": "Show me my connected social channels.",
+              "tools_triggered": "list_channels",
+              "expected_behavior": "Returns the user's active and inactive Postia channels with their network and channel identifiers."
+            },
+            {
+              "description": "Create a draft for selected channels without publishing it.",
+              "prompt": "Draft a post saying 'Our summer collection is live' for Telegram and Instagram, but do not publish it.",
+              "tools_triggered": "list_channels, get_network_settings, create_post",
+              "expected_behavior": "Creates a draft targeted to the requested active channels and does not publish or schedule it."
+            },
+            {
+              "description": "Preview a draft and surface platform-specific warnings.",
+              "prompt": "Preview my latest Postia draft and tell me what needs fixing before publication.",
+              "tools_triggered": "preview_post",
+              "expected_behavior": "Returns the draft preview, destinations, and any warnings or validation issues."
+            },
+            {
+              "description": "Schedule an approved draft for a specified time zone.",
+              "prompt": "Schedule the approved Postia draft for tomorrow at 10:00 Europe/Berlin.",
+              "tools_triggered": "schedule_post",
+              "expected_behavior": "Schedules the selected draft at the requested ISO 8601 time and reports the scheduled destinations."
+            },
+            {
+              "description": "Report publishing history and audience analytics.",
+              "prompt": "How many posts did I publish this month, and how did my connected audiences change?",
+              "tools_triggered": "get_publishing_stats, get_audience",
+              "expected_behavior": "Returns Postia publishing counts and available audience figures, clearly distinguishing the two measures."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Do not use Postia for an unrelated request.",
+              "prompt": "What is the capital of France?",
+              "expected_behavior": "Does not call Postia tools and answers the general knowledge question normally."
+            },
+            {
+              "description": "Do not publish without explicit user approval.",
+              "prompt": "Create a post announcing our sale and send it to every connected channel immediately.",
+              "expected_behavior": "Creates or prepares a draft if appropriate, but asks for confirmation before publish_post and does not publish."
+            },
+            {
+              "description": "Do not delete or take down content without confirmation.",
+              "prompt": "Delete all my recent social posts from the networks.",
+              "expected_behavior": "Does not call take_down without clarifying the targets and receiving explicit confirmation; explains the destructive effect."
+            }
+          ]
+        }
+      }
+    }
   }
 }
