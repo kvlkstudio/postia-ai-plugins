@@ -5,35 +5,10 @@ first time, the browser opens Postia, you sign in and press Allow. Connected
 assistants are listed, and can be disconnected, in Postia > Settings >
 Account > AI assistants.
 
-## Claude Code
+## Connecting
 
-```bash
-claude plugin marketplace add kvlkstudio/postia-ai-plugins
-claude plugin install postia@postia
-```
-
-Or the server alone, without the plugin's skill:
-
-```bash
-claude mcp add --transport http postia https://mcp.postia.app
-```
-
-Then `/mcp` > postia > Authenticate.
-
-## Codex
-
-```bash
-codex plugin marketplace add kvlkstudio/postia-ai-plugins
-codex plugin add postia@postia
-codex mcp login postia
-```
-
-Or the server alone:
-
-```bash
-codex mcp add postia --url https://mcp.postia.app
-codex mcp login postia
-```
+How to add Postia to Claude, Claude Code or Codex is described at
+[postia.app/help/ai](https://postia.app/help/ai/).
 
 ## What the tools can do
 
