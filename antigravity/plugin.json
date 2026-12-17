@@ -1,0 +1,18 @@
+{
+  "name": "postia",
+  "displayName": "Postia Social Publisher",
+  "version": "1.2.5",
+  "description": "Write, schedule and publish social posts with Postia. Its tools can publish to your connected social accounts, delete posts (also from the networks) and make public preview links.",
+  "logo": "assets/icon.png",
+  "author": {
+    "name": "KVLK Studio",
+    "url": "https://postia.app"
+  },
+  "homepage": "https://postia.app",
+  "repository": "https://github.com/kvlkstudio/postia-ai-plugins",
+  "suggestedPrompts": [
+    "List my active Postia channels and recent scheduled posts",
+    "Draft a social media post for LinkedIn and Threads",
+    "Check my Postia notifications for any failed publications"
+  ]
+}
