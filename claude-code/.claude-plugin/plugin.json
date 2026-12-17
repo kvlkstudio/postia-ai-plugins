@@ -6,7 +6,7 @@
   "author": { "name": "KVLK Studio", "url": "https://postia.app" },
   "homepage": "https://postia.app",
   "documentationUrl": "https://postia.app/help/ai/",
-  "supportUrl": "mailto:support@kvlkstudio.com",
+  "supportUrl": "https://postia.app/help/",
   "license": "Apache-2.0",
   "repository": "https://github.com/kvlkstudio/postia-ai-plugins",
   "privacyPolicyUrl": "https://postia.app/privacy/",
