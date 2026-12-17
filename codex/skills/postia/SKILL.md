@@ -18,8 +18,8 @@ The Postia MCP server acts on the user's own Postia account.
    Pinterest, blogs…), `settings`, and `channel_overrides` for a channel that
    needs its own text. It is saved as a draft; nothing goes out yet.
 4. Attach files — pictures, videos, documents:
-   - local files of any size: `start_upload`, then
-     `curl -sf -T "<file>" "<upload_url>"`, then `finish_upload`;
+   - local files of any size: `start_upload`, then send the file's bytes
+     in an HTTP PUT to its `upload_url`, then `finish_upload`;
    - small files when there is no shell: `upload_media_base64`;
    - a public https link to the file, or a Google Drive, Dropbox or
      OneDrive share link: `add_media_from_url`.
