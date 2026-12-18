@@ -27,6 +27,10 @@ The Postia MCP server acts on the user's own Postia account.
    Give every picture `alt` (what it shows, for people who cannot see it)
    when attaching it, or later with `set_media_alt`. For a video cover, upload a
    picture with `as: "cover"`.
+   Subtitles for a video: `generate_subtitles` (Studio and Agency plans only;
+   check that `get_plan` lists `subtitles`, otherwise tell the user it needs an
+   upgrade), then `get_subtitles` until `status` is `ready`. They are burned
+   into the video when the post publishes.
 5. `preview_post` and fix what its `warnings` say (too long, dropped media,
    missing title). Show the user the final text and the channels, and ask
    before `publish_post` or `schedule_post`. Times are ISO 8601 with a time
@@ -56,6 +60,15 @@ Beyond a single post:
   defaults (`save_setting_defaults`) can be managed too.
 - Autoposting rules: `list_relay_rules`, `save_relay_rule`,
   `set_relay_rule_active`, `get_relay_history`. Ask before creating one.
+- Video subtitles (Studio and Agency; `get_plan` lists `"subtitles"`):
+  `generate_subtitles` transcribes a video attachment (up to 5 minutes) and
+  burns captions into the video on publish; poll `get_subtitles` until status
+  is `ready`.
+- Community (Solo, Studio and Agency; `get_plan` lists `"community"`):
+  `list_inbox_threads`, `get_inbox_messages`, `reply_inbox_message` for
+  private messages, and `list_comments`, `reply_comment`, `hide_comment`,
+  `delete_comment` for comments. Ask the user before sending a reply or
+  deleting a comment.
 - `list_notifications` answers "what failed?"; `get_plan` shows limits.
 
 For numbers: `get_audience` is followers per channel over time, as the networks
