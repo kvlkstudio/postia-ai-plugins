@@ -1,7 +1,7 @@
 {
   "name": "postia",
   "displayName": "Postia Social Publisher",
-  "version": "1.2.5",
+  "version": "1.2.7",
   "description": "Write, schedule and publish social posts with Postia. Its tools can publish to your connected social accounts, delete posts (also from the networks) and make public preview links; the README lists what each tool can do.",
   "author": { "name": "KVLK Studio", "url": "https://postia.app" },
   "homepage": "https://postia.app",

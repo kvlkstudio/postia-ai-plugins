@@ -29,7 +29,8 @@ The Postia MCP server acts on the user's own Postia account.
    picture with `as: "cover"`.
    Subtitles for a video: `generate_subtitles` (Studio and Agency plans only;
    check that `get_plan` lists `subtitles`, otherwise tell the user it needs an
-   upgrade), then `get_subtitles` until `status` is `ready`. They are burned
+   upgrade), then `get_subtitles` until `status` is `ready`, and
+   `update_subtitles` to edit lines, position, size or style. They are burned
    into the video when the post publishes.
 5. `preview_post` and fix what its `warnings` say (too long, dropped media,
    missing title). Show the user the final text and the channels, and ask
@@ -45,7 +46,8 @@ The Postia MCP server acts on the user's own Postia account.
    A scheduled post can be changed with `update_post` without unscheduling;
    `scheduled_at` there moves it.
 8. Places for Facebook and Instagram: `search_places`, then its value in
-   the `place` setting.
+   the `place` setting. Music for an Instagram Reel: `search_music`, then its
+   value in the `music` setting.
 
 Beyond a single post:
 - Already published: `get_removable` + `take_down` deletes it from a network,
@@ -63,7 +65,7 @@ Beyond a single post:
 - Video subtitles (Studio and Agency; `get_plan` lists `"subtitles"`):
   `generate_subtitles` transcribes a video attachment (up to 5 minutes) and
   burns captions into the video on publish; poll `get_subtitles` until status
-  is `ready`.
+  is `ready`, and use `update_subtitles` to edit lines, position, size or style.
 - Community (Solo, Studio and Agency; `get_plan` lists `"community"`):
   `list_inbox_threads`, `get_inbox_messages`, `reply_inbox_message` for
   private messages, and `list_comments`, `reply_comment`, `hide_comment`,
@@ -71,10 +73,12 @@ Beyond a single post:
   deleting a comment.
 - `list_notifications` answers "what failed?"; `get_plan` shows limits.
 
-For numbers: `get_audience` is followers per channel over time, as the networks
-report them; `get_publishing_stats` is Postia's own record of what was
-published, failed or skipped. Postia has no reach, views or likes per post, so
-do not offer them. Both need a plan with analytics; if the call says it is not
+For numbers: `get_audience` is followers per channel over time;
+`get_post_stats` is views, reach, likes, comments, shares, saves and clicks per
+post, with totals; `get_publishing_stats` is Postia's own record of what was
+published, failed or skipped. The first two come from the networks, and each
+network decides what it reports: a missing number means it was not given, so do
+not call it zero. All need a plan with analytics; if the call says it is not
 part of the plan, tell the user it is in Postia under Plan.
 
 The first call opens the browser to sign in to Postia and allow access. The user can disconnect the assistant in Postia: Settings > Account > AI assistants.
