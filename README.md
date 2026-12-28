@@ -1,4 +1,4 @@
-# Postia for Claude Code and Codex
+# Postia for ChatGPT, Claude Code and Codex
 
 Postia's MCP server is at `https://mcp.postia.app`. Sign-in is OAuth: the
 first time, the browser opens Postia, you sign in and press Allow. Connected
@@ -7,8 +7,14 @@ Account > AI assistants.
 
 ## Connecting
 
-How to add Postia to Claude, Claude Code or Codex is described at
-[postia.app/help/ai](https://postia.app/help/ai/).
+[Install Postia in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b23f907334881919c5e22ea3af16db0)
+
+Open the plugin page and install Postia. When prompted, sign in to Postia
+and allow access. Try “List my connected channels and prepare a draft for
+the first one. Show me the preview without publishing or scheduling it.”
+
+See the [setup guide](https://postia.app/help/ai/) for Claude, Claude Code,
+Codex and other MCP clients.
 
 ## What the tools can do
 
@@ -37,7 +43,7 @@ connected accounts, where other people see them:
   undone.
 - `delete_post` deletes a post from Postia (not from the networks).
 - `remove_media` detaches an attachment and deletes its file; `remove_cover`
-  drops a video cover.
+  drops a video cover; `remove_video_music` takes your track off a video.
 - `delete_channel_set`, `delete_folder`, `delete_hashtag_set`,
   `delete_signature`, `delete_watermark` and `delete_relay_rule` delete those
   items from Postia.
@@ -74,7 +80,7 @@ assistant to confirm with you first.
 list_channels, get_network_settings, get_setting_choices,
 get_composer_library, list_posts, get_post, create_post, update_post,
 preview_post, start_upload, finish_upload, upload_media_base64,
-add_media_from_url, set_media_alt, generate_subtitles, get_subtitles, update_subtitles, reorder_media, remove_media, remove_cover, schedule_post, publish_post,
+add_media_from_url, set_media_alt, generate_subtitles, get_subtitles, update_subtitles, reorder_media, remove_media, remove_cover, set_video_music, remove_video_music, schedule_post, publish_post,
 unschedule_post, stop_repeat, search_places, search_music, retry_publication, duplicate_post, delete_post,
 get_removable, take_down, send_on, create_share_link, revoke_share_link,
 list_cloud_drives, browse_cloud, add_cloud_file, list_channel_sets,
